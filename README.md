@@ -1,46 +1,39 @@
-# Electronic Book Management
+# Electronic Book Management System
 
-A beginner-friendly desktop application built using Core Java, Java Swing, JDBC and MySQL.
+A simple college-level Java console project using Core Java, JDBC and MySQL.
 
-## Project folders
+## Features
+- Register and login
+- Admin can add, view, search and delete books
+- User can view and search books
+- User can borrow and return books
+- User can see currently borrowed books
 
-- `src` - all Java source files.
-- `out` - compiled `.class` files created when the application is built.
-- `lib` - MySQL Connector/J JDBC driver.
-- `database` - SQL script for creating the database and tables.
-- `run.bat` - compiles and starts the application on Windows.
+## Files
+- `Main.java` - displays menus and takes input
+- `DBConnection.java` - connects Java with MySQL
+- `User.java` - stores user information
+- `Book.java` - stores book information
+- `UserDAO.java` - registration and login database work
+- `BookDAO.java` - book database work
+- `BorrowDAO.java` - borrow and return database work
 
 ## Setup
+1. Start MySQL Server.
+2. Run `database/schema.sql` in MySQL Workbench or phpMyAdmin.
+3. Put the MySQL Connector/J JAR file inside the `lib` folder.
+4. Open `src/DBConnection.java` and change username/password if needed.
+5. Open PowerShell in this project folder.
 
-1. Install JDK and MySQL.
-2. Open `database/schema.sql` in MySQL Workbench (or another MySQL client) and execute it.
-3. Download MySQL Connector/J and place its JAR file inside `lib`.
-4. Open `src/DBConnection.java` and set `DB_USER` and `DB_PASSWORD` to match your MySQL setup.
-5. Double-click `run.bat`, or open PowerShell in this folder and run `run.bat`.
-
-## Manual commands (Windows PowerShell)
-
-Compile:
+## Compile and run (Windows)
 ```powershell
 javac -cp "lib/*" -d out src/*.java
-```
-
-Run:
-```powershell
 java -cp "out;lib/*" Main
 ```
 
-## Demo admin account
+## Admin login
+Email: `admin@ebook.com`
+Password: `admin123`
 
-- Email: `admin@ebook.com`
-- Password: `admin123`
-
-## Main features
-
-- User registration and login
-- Browse and search books
-- Borrow available books
-- View borrowing history and return books
-- Admin can add, update and delete books
-
-This is a learning/college project. The SHA-256 password hashing included in the sample is for demonstration and is not a production password-storage solution.
+## Note
+This version keeps the code basic for learning and viva practice. Passwords are stored as plain text only to keep the first JDBC example simple. This is not suitable for a real application.

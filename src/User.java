@@ -1,18 +1,21 @@
 public class User {
-    private final int userId;
-    private final String fullName;
-    private final String email;
-    private final String role;
+    int id;
+    String name;
+    String email;
+    String role;
 
-    public User(int userId, String fullName, String email, String role) {
-        this.userId = userId;
-        this.fullName = fullName;
+    public User(int id, String name, String email, String role) {
+        this.id = id;
+        this.name = name;
         this.email = email;
         this.role = role;
     }
 
-    public int getUserId() { return userId; }
-    public String getFullName() { return fullName; }
-    public String getEmail() { return email; }
-    public String getRole() { return role; }
+    public int getId() {
+        return id;
+    }
+
+    public String getRole() {
+        return role;
+    }
 }

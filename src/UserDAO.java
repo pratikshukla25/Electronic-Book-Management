@@ -1,47 +1,56 @@
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 
 public class UserDAO {
-    private String hashPassword(String password) {
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] bytes = digest.digest(password.getBytes(StandardCharsets.UTF_8));
-            StringBuilder result = new StringBuilder();
-            for (byte b : bytes) {
-                result.append(String.format("%02x", b));
-            }
-            return result.toString();
-        } catch (NoSuchAlgorithmException ex) {
-            throw new IllegalStateException("SHA-256 is not available.", ex);
+    public static boolean register(String name, String email, String password)
+            throws SQLException {
+        Connection con = DBConnection.getConnection();
+
+        String checkQuery = "SELECT * FROM users WHERE email = ?";
+        PreparedStatement check = con.prepareStatement(checkQuery);
+        check.setString(1, email);
+        ResultSet rs = check.executeQuery();
+
+        if (rs.next()) {
+            con.close();
+            return false;
         }
+
+        String query = "INSERT INTO users(name, email, password, role) VALUES (?, ?, ?, 'USER')";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, name);
+        ps.setString(2, email);
+        ps.setString(3, password);
+        ps.executeUpdate();
+
+        con.close();
+        return true;
     }
 
-    public boolean register(String fullName, String email, String password) throws SQLException {
-        String sql = "INSERT INTO users(full_name, email, password_hash, role) VALUES(?,?,?,'USER')";
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, fullName);
-            ps.setString(2, email);
-            ps.setString(3, hashPassword(password));
-            return ps.executeUpdate() == 1;
-        }
-    }
+    public static User login(String email, String password) throws SQLException {
+        Connection con = DBConnection.getConnection();
 
-    public User login(String email, String password) throws SQLException {
-        String sql = "SELECT user_id, full_name, email, role FROM users WHERE email=? AND password_hash=?";
-        try (Connection con = DBConnection.getConnection();
-             PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setString(1, email);
-            ps.setString(2, hashPassword(password));
-            try (ResultSet rs = ps.executeQuery()) {
-                if (rs.next()) {
-                    return new User(rs.getInt("user_id"), rs.getString("full_name"),
-                            rs.getString("email"), rs.getString("role"));
-                }
-            }
+        String query = "SELECT * FROM users WHERE email = ? AND password = ?";
+        PreparedStatement ps = con.prepareStatement(query);
+        ps.setString(1, email);
+        ps.setString(2, password);
+
+        ResultSet rs = ps.executeQuery();
+
+        if (rs.next()) {
+            User user = new User(
+                    rs.getInt("id"),
+                    rs.getString("name"),
+                    rs.getString("email"),
+                    rs.getString("role")
+            );
+            con.close();
+            return user;
         }
+
+        con.close();
         return null;
     }
 }
