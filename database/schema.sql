@@ -7,7 +7,7 @@ CREATE TABLE users (
     email VARCHAR(100) UNIQUE,
     password VARCHAR(50),
     role VARCHAR(10)
-);
+);       
 
 CREATE TABLE books (
     id INT PRIMARY KEY AUTO_INCREMENT,
