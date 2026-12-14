@@ -1,6 +1,6 @@
 # Electronic Book Management System
 
-This is a beginner-level Java console project. Most of the Java program is kept in one file, `Main.java`, so it is easier to follow during learning and viva.
+This is a beginner-level Java console project. Most of the Java program is kept in one file, `Main.java`
 
 ## Features
 - User registration and login
